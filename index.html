@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestao de Quitanda</title>
+  <link rel="stylesheet" href="CSS/styleQuitanda.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Gestao de Quitanda</h1>
+    </header>
+
+    <section class="secao">
+      <h2>Novo Produto</h2>
+      <div id="divMensagem"></div>
+
+      <form class="formulario">
+        <input type="text" id="inputNome" placeholder="Nome" required>
+        <select id="inputCategoria" required>
+          <option value="">Categoria</option>
+          <option value="Frutas">Frutas</option>
+          <option value="Verduras">Verduras</option>
+          <option value="Legumes">Legumes</option>
+          <option value="Outros">Outros</option>
+        </select>
+        <input type="number" id="inputPreco" placeholder="Preco" step="0.01" min="0" required>
+        <input type="number" id="inputQuantidade" placeholder="Quantidade" min="0" required>
+
+        <div class="botoes">
+          <button type="submit" id="btnCadastrar" class="btn btn-primario">Cadastrar</button>
+          <button type="reset" id="btnLimpar" class="btn">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="secao">
+      <h2>Atualizar Estoque</h2>
+      <form class="formulario">
+        <select id="selectProdutoMovimentacao" required>
+          <option value="">Selecione um produto</option>
+        </select>
+        <input type="number" id="inputPrecoAtualizacao" placeholder="Preco atualizado" step="0.01" min="0" required>
+        <input type="number" id="inputQuantidadeEntrada" placeholder="Quantidade de entrada" min="1" required>
+        <button type="button" id="btnAtualizarEstoque" class="btn btn-primario">Atualizar estoque</button>
+      </form>
+    </section>
+
+    <section class="secao">
+      <h2>Registrar Venda</h2>
+      <form class="formulario">
+        <select id="selectProdutoVenda" required>
+          <option value="">Selecione um produto</option>
+        </select>
+        <input type="number" id="inputQuantidadeVenda" placeholder="Quantidade vendida" min="1" required>
+        <button type="button" id="btnRegistrarVenda" class="btn btn-primario">Registrar venda</button>
+      </form>
+    </section>
+
+    <section class="secao">
+      <h2>Estoque</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Preco</th>
+            <th>Qtd</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyEstoque"></tbody>
+      </table>
+    </section>
+
+    <section class="secao">
+      <h2>Historico de Movimentacoes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Produto</th>
+            <th>Qtd</th>
+            <th>Detalhe</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyHistorico"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="JS/Model/modelQuitanda.js"></script>
+  <script src="JS/View/viewQuitanda.js"></script>
+  <script src="JS/Controller/controllerQuitanda.js"></script>
+</body>
+</html>
